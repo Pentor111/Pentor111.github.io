@@ -1,0 +1,2086 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio | เว็บไซต์แนะนำตัว</title>
+
+    <meta
+        name="description"
+        content="เว็บไซต์แนะนำตัวและรวบรวมผลงานส่วนตัว"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* =========================================
+           1. GLOBAL VARIABLES
+           กำหนดสีและค่าพื้นฐานของเว็บไซต์
+        ========================================= */
+
+        :root {
+            --bg: #f7f8fc;
+            --surface: #ffffff;
+            --surface-soft: #eef1f7;
+
+            --text: #172033;
+            --text-muted: #697386;
+
+            --primary: #5269dc;
+            --primary-dark: #4055c4;
+            --accent: #8da2ff;
+
+            --border: rgba(23, 32, 51, 0.09);
+
+            --shadow:
+                0 20px 60px rgba(30, 45, 90, 0.08);
+
+            --radius: 22px;
+
+            --font-thai: "Kanit", sans-serif;
+            --font-en: "Inter", sans-serif;
+
+            --container: 1120px;
+        }
+
+        /* Dark Mode */
+
+        [data-theme="dark"] {
+            --bg: #0d1220;
+            --surface: #151d2e;
+            --surface-soft: #1c263a;
+
+            --text: #f0f3ff;
+            --text-muted: #a4aec2;
+
+            --primary: #8b9aff;
+            --primary-dark: #7185ff;
+            --accent: #a9b6ff;
+
+            --border: rgba(255, 255, 255, 0.09);
+
+            --shadow:
+                0 20px 60px rgba(0, 0, 0, 0.22);
+        }
+
+
+        /* =========================================
+           2. RESET & BASIC STYLE
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-thai);
+            line-height: 1.7;
+
+            transition:
+                background 0.35s ease,
+                color 0.35s ease;
+
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(
+                var(--container),
+                calc(100% - 48px)
+            );
+
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 110px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-family: var(--font-en);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            margin-top: 12px;
+            max-width: 540px;
+        }
+
+
+        /* =========================================
+           3. NAVIGATION BAR
+        ========================================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: color-mix(
+                in srgb,
+                var(--bg) 85%,
+                transparent
+            );
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-en);
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .theme-btn,
+        .menu-btn {
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid var(--border);
+            border-radius: 50%;
+
+            background: var(--surface);
+            color: var(--text);
+
+            cursor: pointer;
+            transition: 0.25s ease;
+
+            display: grid;
+            place-items: center;
+        }
+
+        .theme-btn:hover,
+        .menu-btn:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 20px;
+        }
+
+
+        /* =========================================
+           4. HERO SECTION
+        ========================================= */
+
+        .hero {
+            min-height: 760px;
+
+            display: flex;
+            align-items: center;
+
+            padding-top: 110px;
+            padding-bottom: 90px;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            width: 500px;
+            height: 500px;
+
+            background: var(--primary);
+            opacity: 0.07;
+            filter: blur(120px);
+            border-radius: 50%;
+
+            top: 60px;
+            right: -180px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 70px;
+
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 8px 15px;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+
+            font-size: 13px;
+            color: var(--text-muted);
+
+            margin-bottom: 28px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3ac58a;
+
+            box-shadow: 0 0 12px #3ac58a;
+        }
+
+        .hero-title {
+            font-size: clamp(42px, 6vw, 68px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-title .highlight {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 19px;
+            margin-top: 18px;
+            color: var(--text-muted);
+        }
+
+        .hero-description {
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-top: 20px;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 34px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 13px 23px;
+            border-radius: 12px;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+
+            box-shadow:
+                0 10px 24px rgba(82, 105, 220, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow:
+                0 15px 30px rgba(82, 105, 220, 0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+
+        /* =========================================
+           5. PROFILE VISUAL
+        ========================================= */
+
+        .profile-area {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-card {
+            position: relative;
+
+            width: min(100%, 380px);
+            aspect-ratio: 0.88;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #7b91ef,
+                    #293f9b
+                );
+
+            border-radius: 190px 190px 30px 30px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px rgba(54, 77, 173, 0.25);
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .profile-placeholder {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+        }
+
+        .profile-placeholder .avatar-icon {
+            font-size: 100px;
+            line-height: 1;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .profile-placeholder p {
+            font-family: var(--font-en);
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        /* หากมีรูปตัวเอง ให้ใช้ img แทน profile-placeholder */
+
+        .profile-image {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            display: none;
+        }
+
+        .profile-card.has-image .profile-image {
+            display: block;
+        }
+
+        .profile-card.has-image .profile-placeholder {
+            display: none;
+        }
+
+        .floating-card {
+            position: absolute;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+            padding: 15px 19px;
+
+            box-shadow: var(--shadow);
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card.top {
+            top: 18%;
+            left: -55px;
+        }
+
+        .floating-card.bottom {
+            bottom: 15%;
+            right: -40px;
+            animation-delay: 1s;
+        }
+
+        .floating-card strong {
+            display: block;
+            font-size: 17px;
+        }
+
+        .floating-card small {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+
+        /* =========================================
+           6. ABOUT SECTION
+        ========================================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-visual {
+            min-height: 350px;
+
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            padding: 35px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual::after {
+            content: "ABOUT";
+
+            position: absolute;
+            right: -10px;
+            bottom: -45px;
+
+            font-family: var(--font-en);
+            font-size: 100px;
+            font-weight: 800;
+
+            color: var(--primary);
+            opacity: 0.08;
+        }
+
+        .about-number {
+            font-family: var(--font-en);
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .about-visual p {
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .info-item small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .info-item strong {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+
+        /* =========================================
+           7. SKILLS SECTION
+        ========================================= */
+
+        .skills-section {
+            background: var(--surface-soft);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            padding: 28px;
+
+            transition: 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 14px;
+            background: var(--surface-soft);
+
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .skill-bar {
+            height: 5px;
+            background: var(--surface-soft);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            width: 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--accent)
+                );
+
+            border-radius: 10px;
+
+            transition: width 1.2s ease;
+        }
+
+        .skill-level {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+
+        /* =========================================
+           8. PROJECTS SECTION
+        ========================================= */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            overflow: hidden;
+
+            transition: 0.35s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-cover {
+            height: 210px;
+
+            display: grid;
+            place-items: center;
+
+            font-family: var(--font-en);
+            font-weight: 800;
+            font-size: 42px;
+
+            color: white;
+        }
+
+        .project-cover.one {
+            background:
+                linear-gradient(135deg, #5b75de, #263d91);
+        }
+
+        .project-cover.two {
+            background:
+                linear-gradient(135deg, #35a9a0, #176d81);
+        }
+
+        .project-cover.three {
+            background:
+                linear-gradient(135deg, #ab84dc, #5d4eaa);
+        }
+
+        .project-content {
+            padding: 23px;
+        }
+
+        .project-tag {
+            display: inline-block;
+
+            font-size: 11px;
+            color: var(--primary);
+
+            background: var(--surface-soft);
+
+            padding: 5px 10px;
+            border-radius: 30px;
+
+            margin-bottom: 13px;
+        }
+
+        .project-content h3 {
+            font-weight: 500;
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================
+           9. JOURNEY / TIMELINE
+        ========================================= */
+
+        .journey-section {
+            background: var(--surface-soft);
+        }
+
+        .timeline {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            bottom: 10px;
+
+            width: 2px;
+            background: var(--primary);
+            opacity: 0.25;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 48px;
+            padding-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 2px;
+            top: 7px;
+
+            width: 18px;
+            height: 18px;
+
+            background: var(--primary);
+            border: 4px solid var(--surface-soft);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            font-family: var(--font-en);
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+
+        /* =========================================
+           10. CONTACT SECTION
+        ========================================= */
+
+        .contact-box {
+            background:
+                linear-gradient(
+                    130deg,
+                    #344aab,
+                    #657fe5
+                );
+
+            border-radius: 30px;
+            padding: 65px 30px;
+
+            text-align: center;
+            color: white;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-box::before {
+            content: "";
+
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            top: -180px;
+            right: -70px;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .contact-box p {
+            max-width: 500px;
+            margin: 15px auto 30px;
+
+            color: rgba(255,255,255,0.8);
+
+            font-size: 14px;
+            position: relative;
+        }
+
+        .contact-box .btn {
+            background: white;
+            color: #344aab;
+            position: relative;
+        }
+
+        .contact-box .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+
+            color: white;
+            font-size: 12px;
+
+            padding: 7px 16px;
+
+            transition: 0.25s ease;
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: #344aab;
+        }
+
+
+        /* =========================================
+           11. FOOTER
+        ========================================= */
+
+        .footer {
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .back-to-top {
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           12. SCROLL REVEAL ANIMATION
+        ========================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* =========================================
+           13. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .hero-content {
+                gap: 45px;
+            }
+
+            .floating-card.top {
+                left: -20px;
+            }
+
+            .floating-card.bottom {
+                right: -15px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                gap: 40px;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .nav-links {
+                position: absolute;
+
+                top: 76px;
+                left: 0;
+
+                width: 100%;
+
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+
+                gap: 0;
+                padding: 12px 24px 20px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px 0;
+            }
+
+            .menu-btn {
+                display: grid;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 145px;
+                padding-bottom: 80px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .profile-area {
+                margin-top: 25px;
+            }
+
+            .profile-card {
+                max-width: 300px;
+            }
+
+            .floating-card.top {
+                left: 0;
+            }
+
+            .floating-card.bottom {
+                right: 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-visual {
+                min-height: 270px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                margin-bottom: 32px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+
+        /* =========================================
+           14. ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="#home" class="logo">
+                MY<span>SPACE.</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">หน้าแรก</a></li>
+                    <li><a href="#about">เกี่ยวกับฉัน</a></li>
+                    <li><a href="#skills">ความสามารถ</a></li>
+                    <li><a href="#projects">ผลงาน</a></li>
+                    <li><a href="#contact">ติดต่อ</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+
+                <!-- ปุ่มเปลี่ยนธีม -->
+                <button
+                    class="theme-btn"
+                    id="themeToggle"
+                    aria-label="เปลี่ยนธีม"
+                    title="เปลี่ยนธีม"
+                >
+                    ☾
+                </button>
+
+                <!-- ปุ่มเมนูบนมือถือ -->
+                <button
+                    class="menu-btn"
+                    id="menuToggle"
+                    aria-label="เปิดเมนู"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="container hero-content">
+
+                <div class="hero-text reveal">
+
+                    <div class="hero-badge">
+                        <span class="status-dot"></span>
+                        ยินดีต้อนรับสู่เว็บไซต์ของฉัน
+                    </div>
+
+                    <h1 class="hero-title">
+                        สวัสดีครับ<br>
+                        ผมชื่อ <span class="highlight">เป็นต่อ</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Student · Creative Thinker · Future Creator
+                    </p>
+
+                    <p class="hero-description">
+                        ผมเป็นคนที่สนใจเทคโนโลยี การออกแบบ
+                        และการเรียนรู้สิ่งใหม่ ๆ อยู่เสมอ
+                        เว็บไซต์นี้จัดทำขึ้นเพื่อแนะนำตัวเอง
+                        และรวบรวมเรื่องราว ความสามารถ
+                        รวมถึงผลงานที่ผมได้สร้างสรรค์ขึ้น
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#about" class="btn btn-primary">
+                            ทำความรู้จักกัน
+                            <span>↘</span>
+                        </a>
+
+                        <a href="#projects" class="btn btn-outline">
+                            ดูผลงานของฉัน
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- รูปโปรไฟล์ -->
+
+                <div class="profile-area reveal">
+
+                    <div class="profile-card">
+
+                        <!--
+                            หากต้องการใช้รูปตัวเอง:
+                            1. นำรูปมาไว้โฟลเดอร์เดียวกับ index.html
+                            2. เปลี่ยน src เป็นชื่อรูป เช่น profile.jpg
+                            3. เพิ่ม class has-image ให้ profile-card
+                        -->
+
+                        <img
+                            src="profile.jpg"
+                            alt="รูปโปรไฟล์ของฉัน"
+                            class="profile-image"
+                        >
+
+                        <div class="profile-placeholder">
+
+                            <div class="avatar-icon">✦</div>
+
+                            <p>YOUR PHOTO</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card top">
+
+                        <strong>Creative</strong>
+
+                        <small>Always learning</small>
+
+                    </div>
+
+
+                    <div class="floating-card bottom">
+
+                        <strong>01 — 2026</strong>
+
+                        <small>My personal journey</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT SECTION
+        ====================================== -->
+
+        <section class="section" id="about">
+
+            <div class="container">
+
+                <div class="about-grid">
+
+                    <div class="about-visual reveal">
+
+                        <div>
+
+                            <p class="section-label">
+                                A LITTLE ABOUT ME
+                            </p>
+
+                            <div class="about-number">
+                                01
+                            </div>
+
+                        </div>
+
+                        <p>
+                            “Every day is an opportunity
+                            to become better than yesterday.”
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-text reveal">
+
+                        <div class="section-heading">
+
+                            <p class="section-label">
+                                ABOUT ME
+                            </p>
+
+                            <h2 class="section-title">
+                                เกี่ยวกับตัวฉัน
+                            </h2>
+
+                        </div>
+
+                        <p>
+                            สวัสดีครับ ผมชื่อ [ชื่อ-นามสกุล]
+                            ปัจจุบันกำลังศึกษาอยู่ที่ [ชื่อโรงเรียน]
+                        </p>
+
+                        <p>
+                            ผมชื่นชอบการเรียนรู้และทดลองสิ่งใหม่ ๆ
+                            โดยเฉพาะด้านเทคโนโลยี คอมพิวเตอร์
+                            การถ่ายภาพ และการออกแบบ
+                            ผมเชื่อว่าความรู้และประสบการณ์
+                            สามารถพัฒนาต่อยอดได้อยู่เสมอ
+                        </p>
+
+                        <p>
+                            เป้าหมายของผมคือการพัฒนาตัวเอง
+                            ให้มีความรู้ ความสามารถ
+                            และนำสิ่งที่เรียนรู้ไปสร้างผลงาน
+                            ที่มีคุณค่าในอนาคต
+                        </p>
+
+
+                        <!-- ข้อมูลส่วนตัว -->
+
+                        <div class="about-info">
+
+                            <div class="info-item">
+
+                                <small>ชื่อ</small>
+
+                                <strong>[ชื่อของคุณ]</strong>
+
+                            </div>
+
+                            <div class="info-item">
+
+                                <small>สถานศึกษา</small>
+
+                                <strong>โรงเรียนเซนต์โยเซฟนครสวรรค์</strong>
+
+                            </div>
+
+                            <div class="info-item">
+
+                                <small>งานอดิเรก</small>
+
+                                <strong>Photography / Technology</strong>
+
+                            </div>
+
+                            <div class="info-item">
+
+                                <small>เป้าหมาย</small>
+
+                                <strong>[อาชีพในอนาคต]</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SKILLS SECTION
+        ====================================== -->
+
+        <section class="section skills-section" id="skills">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <p class="section-label">
+                        MY EXPERTISE
+                    </p>
+
+                    <h2 class="section-title">
+                        ความสนใจและความสามารถ
+                    </h2>
+
+                    <p class="section-description">
+                        สิ่งที่ผมสนใจเรียนรู้และกำลังพัฒนา
+                        เพื่อเพิ่มทักษะของตัวเอง
+                    </p>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+
+                    <!-- Skill 1 -->
+
+                    <div class="skill-card reveal">
+
+                        <div class="skill-icon">💻</div>
+
+                        <h3>Technology</h3>
+
+                        <p>
+                            สนใจเทคโนโลยี คอมพิวเตอร์
+                            และการพัฒนาเว็บไซต์
+                        </p>
+
+                        <div class="skill-bar">
+                            <div
+                                class="skill-progress"
+                                data-width="75%"
+                            ></div>
+                        </div>
+
+                        <div class="skill-level">
+                            <span>Learning</span>
+                            <span>75%</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Skill 2 -->
+
+                    <div class="skill-card reveal">
+
+                        <div class="skill-icon">📸</div>
+
+                        <h3>Photography</h3>
+
+                        <p>
+                            ชื่นชอบการถ่ายภาพ
+                            การจัดองค์ประกอบและการแต่งภาพ
+                        </p>
+
+                        <div class="skill-bar">
+                            <div
+                                class="skill-progress"
+                                data-width="80%"
+                            ></div>
+                        </div>
+
+                        <div class="skill-level">
+                            <span>Learning</span>
+                            <span>80%</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Skill 3 -->
+
+                    <div class="skill-card reveal">
+
+                        <div class="skill-icon">🎨</div>
+
+                        <h3>Creative Design</h3>
+
+                        <p>
+                            สนใจงานออกแบบกราฟิก
+                            และการสร้างสรรค์ผลงาน
+                        </p>
+
+                        <div class="skill-bar">
+                            <div
+                                class="skill-progress"
+                                data-width="70%"
+                            ></div>
+                        </div>
+
+                        <div class="skill-level">
+                            <span>Learning</span>
+                            <span>70%</span>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROJECTS SECTION
+        ====================================== -->
+
+        <section class="section" id="projects">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <p class="section-label">
+                        SELECTED WORKS
+                    </p>
+
+                    <h2 class="section-title">
+                        ผลงานของฉัน
+                    </h2>
+
+                    <p class="section-description">
+                        ตัวอย่างผลงานและประสบการณ์
+                        ที่ได้ลงมือทำด้วยตัวเอง
+                    </p>
+
+                </div>
+
+
+                <div class="projects-grid">
+
+
+                    <!-- Project 1 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-cover one">
+                            WEB DESIGN
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-tag">
+                                Web Development
+                            </span>
+
+                            <h3>Personal Website</h3>
+
+                            <p>
+                                เว็บไซต์แนะนำตัวที่ออกแบบ
+                                และพัฒนาด้วย HTML, CSS
+                                และ JavaScript
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Project 2 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-cover two">
+                            PHOTO
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-tag">
+                                Photography
+                            </span>
+
+                            <h3>Photography Collection</h3>
+
+                            <p>
+                                รวบรวมภาพถ่ายที่ชื่นชอบ
+                                และฝึกฝนทักษะด้านการถ่ายภาพ
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Project 3 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-cover three">
+                            DESIGN
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-tag">
+                                Creative Design
+                            </span>
+
+                            <h3>Creative Projects</h3>
+
+                            <p>
+                                ผลงานการออกแบบและสร้างสรรค์
+                                ที่เกิดจากความสนใจส่วนตัว
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             JOURNEY SECTION
+        ====================================== -->
+
+        <section class="section journey-section" id="journey">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <p class="section-label">
+                        MY JOURNEY
+                    </p>
+
+                    <h2 class="section-title">
+                        เส้นทางการเรียนรู้
+                    </h2>
+
+                    <p class="section-description">
+                        ประสบการณ์และเป้าหมาย
+                        ในการพัฒนาตัวเอง
+                    </p>
+
+                </div>
+
+
+                <div class="timeline">
+
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-dot"></div>
+
+                        <span class="timeline-date">
+                            2024 — PRESENT
+                        </span>
+
+                        <h3>เริ่มต้นเรียนรู้เทคโนโลยี</h3>
+
+                        <p>
+                            ศึกษาเกี่ยวกับคอมพิวเตอร์
+                            โปรแกรมต่าง ๆ และเทคโนโลยีใหม่ ๆ
+                        </p>
+
+                    </div>
+
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-dot"></div>
+
+                        <span class="timeline-date">
+                            2025 — PRESENT
+                        </span>
+
+                        <h3>พัฒนาทักษะด้านการสร้างสรรค์</h3>
+
+                        <p>
+                            ฝึกฝนการถ่ายภาพ การออกแบบ
+                            และการสร้างผลงานด้วยตัวเอง
+                        </p>
+
+                    </div>
+
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-dot"></div>
+
+                        <span class="timeline-date">
+                            FUTURE GOAL
+                        </span>
+
+                        <h3>ก้าวไปสู่เป้าหมายในอนาคต</h3>
+
+                        <p>
+                            พัฒนาความรู้และประสบการณ์
+                            เพื่อเตรียมพร้อมสำหรับอาชีพที่ใฝ่ฝัน
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTACT SECTION
+        ====================================== -->
+
+        <section class="section" id="contact">
+
+            <div class="container">
+
+                <div class="contact-box reveal">
+
+                    <p class="section-label"
+                       style="color: #dce3ff;">
+                        GET IN TOUCH
+                    </p>
+
+                    <h2>
+                        มาทำความรู้จักกัน
+                    </h2>
+
+                    <p>
+                        ขอบคุณที่เข้ามาเยี่ยมชมเว็บไซต์ของผม
+                        สามารถติดตามหรือพูดคุยกันผ่านช่องทางต่าง ๆ ได้
+                    </p>
+
+                    <a
+                        href="mailto:your@email.com"
+                        class="btn"
+                    >
+                        ติดต่อฉัน
+                        <span>↗</span>
+                    </a>
+
+
+                    <!-- Social Media -->
+
+                    <div class="social-links">
+
+                        <a
+                            href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Instagram
+                        </a>
+
+                        <a
+                            href="https://www.facebook.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Facebook
+                        </a>
+
+                        <a
+                            href="https://github.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <p>
+                © <span id="currentYear"></span>
+                [ชื่อของคุณ]. All rights reserved.
+            </p>
+
+            <a href="#home" class="back-to-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        /* -------------------------------------
+           1. SELECT HTML ELEMENTS
+        ------------------------------------- */
+
+        const themeToggle =
+            document.getElementById("themeToggle");
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        const navItems =
+            document.querySelectorAll(".nav-links a");
+
+
+        /* -------------------------------------
+           2. DARK / LIGHT MODE
+        ------------------------------------- */
+
+        const savedTheme =
+            localStorage.getItem("theme");
+
+        if (savedTheme) {
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme
+            );
+        }
+
+        function updateThemeIcon() {
+
+            const currentTheme =
+                document.documentElement.getAttribute(
+                    "data-theme"
+                );
+
+            themeToggle.textContent =
+                currentTheme === "dark" ? "☀" : "☾";
+        }
+
+        updateThemeIcon();
+
+
+        themeToggle.addEventListener("click", () => {
+
+            const currentTheme =
+                document.documentElement.getAttribute(
+                    "data-theme"
+                );
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                newTheme
+            );
+
+            localStorage.setItem("theme", newTheme);
+
+            updateThemeIcon();
+
+        });
+
+
+        /* -------------------------------------
+           3. MOBILE MENU
+        ------------------------------------- */
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                navLinks.classList.toggle("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+            menuToggle.textContent =
+                isOpen ? "✕" : "☰";
+
+        });
+
+
+        /* ปิดเมนูเมื่อกดลิงก์ */
+
+        navItems.forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("open");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+        /* -------------------------------------
+           4. SCROLL REVEAL
+        ------------------------------------- */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        const revealObserver =
+            new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+
+                threshold: 0.12
+
+            });
+
+
+        revealElements.forEach(element => {
+
+            revealObserver.observe(element);
+
+        });
+
+
+        /* -------------------------------------
+           5. SKILL BAR ANIMATION
+        ------------------------------------- */
+
+        const skillCards =
+            document.querySelectorAll(".skill-card");
+
+        const skillObserver =
+            new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        const progress =
+                            entry.target.querySelector(
+                                ".skill-progress"
+                            );
+
+                        const width =
+                            progress.getAttribute("data-width");
+
+                        progress.style.width = width;
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+
+                threshold: 0.4
+
+            });
+
+
+        skillCards.forEach(card => {
+
+            skillObserver.observe(card);
+
+        });
+
+
+        /* -------------------------------------
+           6. ACTIVE NAVIGATION
+        ------------------------------------- */
+
+        const sections =
+            document.querySelectorAll("main section[id]");
+
+        const sectionObserver =
+            new IntersectionObserver((entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        const currentId =
+                            entry.target.getAttribute("id");
+
+                        navItems.forEach(link => {
+
+                            link.classList.toggle(
+                                "active",
+                                link.getAttribute("href") ===
+                                    `#${currentId}`
+                            );
+
+                        });
+
+                    }
+
+                });
+
+            }, {
+
+                rootMargin: "-35% 0px -55% 0px"
+
+            });
+
+
+        sections.forEach(section => {
+
+            sectionObserver.observe(section);
+
+        });
+
+
+        /* -------------------------------------
+           7. DYNAMIC COPYRIGHT YEAR
+        ------------------------------------- */
+
+        document.getElementById(
+            "currentYear"
+        ).textContent = new Date().getFullYear();
+
+
+    </script>
+
+</body>
+</html>
